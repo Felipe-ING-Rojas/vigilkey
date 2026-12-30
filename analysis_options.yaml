@@ -1,0 +1,36 @@
+# ============================================================================
+# Archivo: analysis_options.yaml
+# Propósito: Configuración estricta del analizador estático de Dart/Flutter.
+# Se utiliza como criterio obligatorio en `flutter analyze` durante la
+# auditoría de qa_auditor_agent.
+# ============================================================================
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    # Exige tipado estricto para prevenir errores en tiempo de ejecución
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Eleva advertencias críticas de seguridad y mantenimiento a errores
+    missing_required_param: error
+    body_might_complete_normally: error
+    dead_code: warning
+    unused_import: warning
+  exclude:
+    - build/**
+    - android/**
+    - windows/**
+    - macos/**
+
+linter:
+  rules:
+    # Fomenta constructores inmutables y código limpio en widgets y dominio
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    avoid_print: true
+    unawaited_futures: true
+    always_declare_return_types: true

@@ -1,0 +1,54 @@
+# ============================================================================
+# Archivo: .gitignore
+# Propósito: Evitar que archivos generados, dependencias locales y secretos
+# sensibles (credenciales, llaves de firma, .env) se suban al repositorio.
+# ============================================================================
+
+# --- Secretos y variables de entorno (CRÍTICO DE SEGURIDAD) ---
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.key
+key.properties
+google-services.json
+GoogleService-Info.plist
+supabase/.temp/
+
+# --- Símbolos de ofuscación de producción ---
+build/symbols/
+
+# --- Dart / Flutter ---
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# --- Android ---
+android/.gradle/
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+
+# --- Windows ---
+windows/flutter/ephemeral/
+
+# --- macOS ---
+macos/Flutter/ephemeral/
+macos/Pods/
+.DS_Store

@@ -1,0 +1,57 @@
+# ============================================================================
+# Archivo: pubspec.yaml
+# Propósito: Manifiesto principal del proyecto Flutter "VigilKey".
+# Define metadatos, versión de SDK Dart/Flutter y las dependencias de las
+# Fases 1 y 2: criptografía Zero-Knowledge, TOTP RFC 6238, almacenamiento
+# seguro, Supabase y escaneo QR multiplataforma (cámara, imagen y portapapeles).
+# ============================================================================
+
+name: vigilkey
+description: >-
+  VigilKey: aplicación autenticadora 2FA (TOTP RFC 6238) híbrida y
+  multiplataforma (Windows, Android, macOS) con arquitectura Zero-Knowledge
+  sobre Supabase.
+publish_to: 'none' # Evita publicación accidental en pub.dev
+
+version: 0.2.0+2
+
+environment:
+  # Versiones mínimas compatibles con Flutter 3.27+ (CardThemeData, Color.withValues)
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Íconos base compatibles con estilo Apple/macOS
+  cupertino_icons: ^1.0.8
+  # HMAC-SHA1/SHA256/SHA512 para generación determinista de códigos TOTP RFC 6238
+  crypto: ^3.0.6
+  # Criptografía Zero-Knowledge: Argon2id, PBKDF2-HMAC-SHA256 y AES-256-GCM
+  cryptography: ^2.7.0
+  # Almacenamiento seguro nativo (Windows Credential Manager / Android Keystore / macOS Keychain)
+  flutter_secure_storage: ^9.2.4
+  # Cliente oficial de Supabase para autenticación y sincronización con RLS
+  supabase_flutter: ^2.8.4
+  # Generación offline de identificadores UUID v4 para nuevos ítems de bóveda
+  uuid: ^4.5.1
+  # Decodificación de imágenes (PNG/JPG/BMP/WebP) en Dart puro para QR desde archivo/portapapeles
+  image: ^4.3.0
+  # Decodificador ZXing en Dart puro para extraer URIs otpauth:// desde imágenes y capturas
+  zxing2: ^0.2.3
+  # Selector de archivos de imagen multiplataforma (Windows, Android y macOS)
+  file_picker: ^8.1.4
+  # Lectura de imágenes desde el portapapeles del sistema (Ctrl+V / Cmd+V en escritorio)
+  pasteboard: ^0.4.0
+  # Escaneo QR por cámara nativa en Android y macOS
+  mobile_scanner: ^6.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Reglas oficiales de lint para garantizar código limpio y sin warnings
+  flutter_lints: ^5.0.0
+
+flutter:
+  # Habilita los íconos de Material Design en todas las plataformas
+  uses-material-design: true
