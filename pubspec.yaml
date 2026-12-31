@@ -30,7 +30,7 @@ dependencies:
   # Criptografía Zero-Knowledge: Argon2id, PBKDF2-HMAC-SHA256 y AES-256-GCM
   cryptography: ^2.7.0
   # Almacenamiento seguro nativo (Windows Credential Manager / Android Keystore / macOS Keychain)
-  flutter_secure_storage: ^9.2.4
+  flutter_secure_storage: ^11.2.0
   # Cliente oficial de Supabase para autenticación y sincronización con RLS
   supabase_flutter: ^2.8.4
   # Generación offline de identificadores UUID v4 para nuevos ítems de bóveda
@@ -39,10 +39,10 @@ dependencies:
   image: ^4.3.0
   # Decodificador ZXing en Dart puro para extraer URIs otpauth:// desde imágenes y capturas
   zxing2: ^0.2.3
-  # Selector de archivos de imagen multiplataforma (Windows, Android y macOS)
-  file_picker: ^8.1.4
+  # Selector de archivos de imagen multiplataforma (Windows, Android SDK 36+ y macOS)
+  file_picker: ^13.6.0
   # Lectura de imágenes desde el portapapeles del sistema (Ctrl+V / Cmd+V en escritorio)
-  pasteboard: ^0.4.0
+  pasteboard: ^0.6.2
   # Escaneo QR por cámara nativa en Android y macOS
   mobile_scanner: ^6.0.2
 

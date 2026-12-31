@@ -6,8 +6,6 @@
 //   3. Detección de capacidades nativas por plataforma (cámara en Android/macOS).
 // ============================================================================
 
-import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -49,25 +47,19 @@ class QrImportService {
   /// Abre el selector de imágenes del sistema operativo y decodifica el código QR.
   /// Devuelve `null` si el usuario cancela la selección sin elegir archivo.
   Future<ParsedOtpAuthUri?> pickImageFileAndDecode() async {
-    final result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.image,
-      withData: true,
       dialogTitle: 'Seleccionar imagen o captura con código QR 2FA',
     );
 
-    if (result == null || result.files.isEmpty) {
+    if (file == null) {
       return null;
     }
 
-    final file = result.files.first;
-    Uint8List? imageBytes = file.bytes;
+    // Lee los bytes de la imagen de forma multiplataforma (Windows, Android y macOS).
+    final imageBytes = await file.readAsBytes();
 
-    // En escritorio algunos archivos grandes entregan `path` en lugar de `bytes` en RAM.
-    if (imageBytes == null && file.path != null && file.path!.isNotEmpty) {
-      imageBytes = await File(file.path!).readAsBytes();
-    }
-
-    if (imageBytes == null || imageBytes.isEmpty) {
+    if (imageBytes.isEmpty) {
       throw const FormatException(
         'No se pudieron leer los bytes de la imagen seleccionada.',
       );

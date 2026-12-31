@@ -19,12 +19,16 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
-// Garantiza que los plugins Android de terceros compilen contra compileSdk 36
-// requerido por `flutter_plugin_android_lifecycle` en Flutter 3.50 / AGP 9.
+// Garantiza tras evaluar cada plugin que ningún módulo Android quede por debajo
+// de compileSdk 36 (requerido por `flutter_plugin_android_lifecycle` en Flutter 3.50).
 subprojects {
-    plugins.withId("com.android.library") {
-        extensions.configure<com.android.build.api.dsl.LibraryExtension> {
-            compileSdk = 36
+    afterEvaluate {
+        plugins.withId("com.android.library") {
+            extensions.configure<com.android.build.api.dsl.LibraryExtension> {
+                if ((compileSdk ?: 0) < 36) {
+                    compileSdk = 36
+                }
+            }
         }
     }
 }
