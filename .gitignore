@@ -19,8 +19,9 @@ google-services.json
 GoogleService-Info.plist
 supabase/.temp/
 
-# --- Símbolos de ofuscación de producción ---
+# --- Símbolos de ofuscación y artefactos compilados locales ---
 build/symbols/
+releases/
 
 # --- Dart / Flutter ---
 .dart_tool/
